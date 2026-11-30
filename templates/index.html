@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>__TITLE__</title>
-    <!-- 首屏防闪白：在样式加载前把主题打到 <html> 上（localStorage 只放非敏感偏好） -->
+    <!-- 首屏防闪白：在样式加载前把主题打到 <html> 上（localStorage 只放非敏感偏好）。
+         两处都要设：data-theme 管我们自己的 token，html.dark 管 Element Plus 的暗色变量
+         —— 只设前者会让 EP 控件先亮后暗，照样闪一次。 -->
     <script>
       try {
         var t = localStorage.getItem('pc_theme');
-        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.dataset.theme = t;
+          document.documentElement.classList.toggle('dark', t === 'dark');
+        }
       } catch (error) {
         /* 隐私模式禁读时忽略：默认浅色，不影响任何功能 */
       }

@@ -136,7 +136,12 @@
 
 两个必须同时处理的点：
 - **组件库暗色**：Element Plus 用 `html.dark` 类，不是属性选择器 ⇒ 切主题时**同时**设 `data-theme` 与 `classList.toggle('dark')`。
-- **首屏闪白**：主题判定要在 CSS 加载前完成（`index.html` 里一小段内联脚本读偏好并写 `data-theme`）。
+- **首屏闪白**：主题判定要在 CSS 加载前完成（`index.html` 里一小段内联脚本读偏好）。
+  脚本必须**同时**写 `data-theme` 与 `classList.toggle('dark')` —— 只写前者，EP 控件仍会先亮后暗。
+- **CSP 与这段内联脚本**：推荐 `script-src 'self'` 会拦掉内联脚本。两种合法做法：① 构建期注入 nonce
+  （`script-src 'nonce-xxx'`）；② 用 `'sha256-<hash>'` 把这一段加入白名单。
+  **不要**为了这个把策略放宽成 `'unsafe-inline'`，也不要改成外链 `defer` 脚本——那样脚本在样式之后执行，
+  防闪白就失效了（见 `deploy.md` 的安全头一节）。
 
 **(3) 透明度**：半透明色一律用 `rgba()` / `color-mix()`，但**不要用它做"低对比文案"**。
 对比度要在**最终合成色**上算：`text-secondary` 在 `bg-page` 上若低于 4.5:1，就不是"次要"，是"看不清"。
