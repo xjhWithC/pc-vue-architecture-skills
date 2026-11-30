@@ -266,6 +266,13 @@ function toRoute(menu: MenuNode): RouteRecordRaw | null {
 2. 后端菜单的 `name` 必须与组件 `defineOptions({ name })` 一致（否则缓存失效，R5 拦它）。
 3. 菜单树的层级 ≤3；超过就说明该按模块拆应用了。
 
+> **门禁边界（必须知道）**：`check_routes.mjs` 只解析 `routes.ts` 里的静态 `path:` 字面量。
+> 一旦按本节改成「后端菜单 + componentMap」运行时挂载，`routes.ts` 只剩 login/403/兜底，
+> 静态解析就只覆盖得到这 3 条 —— 所以门禁会**主动 `exit 3`（未接入，不算通过）**，
+> 而不是拿 3 条路由报"全绿"（那是假绿）。
+> 那种工程要覆盖真实页面，得把门禁扩成"读 componentMap → 校验每个 component 的 name 与菜单
+> name/perm 一致"，在那之前把路由与权限的检查记为**人工项**。
+
 ---
 
 ## 8. 过期、多标签与"被踢下线"

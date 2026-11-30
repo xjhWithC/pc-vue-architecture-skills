@@ -18,8 +18,8 @@
 //
 // 用法：node scripts/gates/check_routes.mjs [--root <项目根>] [--json]
 // ============================================================================
-import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 
 const argv = process.argv.slice(2);
 const has = (flag) => argv.includes(flag);
@@ -69,6 +69,46 @@ const paths = matches.map((match, index) => {
 if (!paths.length) {
   console.error('[routes] ❌ 一个 path: 都没解析到 —— 路由写法已变更，门禁需要同步（否则它在空转）');
   process.exit(2);
+}
+
+/* ── 运行时路由检测 ─────────────────────────────────────────────────────
+   auth-and-permission.md §9 推荐「后端菜单 + componentMap」运行时建路由。
+   那种写法下 routes.ts 只剩 login/403/兜底，静态解析会把
+   "3 条路由全绿" 当成 "整个前端的路由与权限都对" —— 这是假绿。
+   检测到就 exit 3（未接入，不算通过），与 check_contract 的口径一致。 */
+const listPages = (dir) => {
+  const out = [];
+  const walk = (d) => {
+    let entries = [];
+    try {
+      entries = readdirSync(d, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const full = join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.vue') && /[\\/]pages[\\/]/.test(full)) out.push(full);
+    }
+  };
+  walk(dir);
+  return out;
+};
+
+const pageFiles = listPages(join(ROOT, 'src/features'));
+const pageNames = pageFiles.map((file) => basename(file));
+const covered = pageNames.filter((name) => routesSource.includes(name)).length;
+const runtimeSignals = [/componentMap/, /import\.meta\.glob/, /build\w*Routes?\s*\(/, /menuToRoutes/];
+const hitSignal = runtimeSignals.find((re) => re.test(routesSource));
+const lowCoverage = pageFiles.length >= 8 && covered / pageFiles.length < 0.5;
+
+if (hitSignal || lowCoverage) {
+  console.error('[routes] ⏭ 路由是运行时生成的，静态解析覆盖不到真实页面 —— **不算通过**');
+  if (hitSignal) console.error(`         命中运行时信号：${hitSignal}`);
+  console.error(`         静态解析到 ${paths.length} 条路由；工程里有 ${pageFiles.length} 个页面组件，其中 ${covered} 个被 routes.ts 引用。`);
+  console.error('         处置：本门禁只审静态路由。要覆盖运行时路由，需读 componentMap 并校验每个 component 的');
+  console.error('               defineOptions({ name }) 与菜单 name / perm 一致（见 auth-and-permission.md §7）。');
+  process.exit(3);
 }
 
 /* R1 每条路由必须有 name */
