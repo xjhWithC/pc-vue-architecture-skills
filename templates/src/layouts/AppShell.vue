@@ -38,6 +38,7 @@ watch(
       title,
       name: String(route.name ?? ''),
       affix: Boolean(route.meta.affix),
+      cache: route.meta.keepAlive === true,
     });
   },
   { immediate: true },
@@ -106,7 +107,8 @@ async function logout(): Promise<void> {
       <main class="shell__content">
         <RouterView v-slot="{ Component }">
           <!-- include 用组件名：页面必须 defineOptions({ name }) 且与路由 name 一致 -->
-          <KeepAlive :include="tabs.cachedViews">
+          <!-- max 按实例数兜底：同名多参数路由（/detail/1…N）的实例不会被 include 裁掉 -->
+          <KeepAlive :include="tabs.cachedViews" :max="tabs.maxCached">
             <component :is="Component" :key="route.path" />
           </KeepAlive>
         </RouterView>

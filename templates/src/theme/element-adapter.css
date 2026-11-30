@@ -3,7 +3,8 @@
    目的不是换皮，而是让"组件库内建值"也走同一套语义槽位 ——
    否则页面 token 与组件库默认值会各写一套，暗色/密度切换必有一半不生效。
    ========================================================================== */
-:root {
+:root,
+html.dark {
   --el-color-primary: var(--color-brand);
   --el-color-primary-light-3: var(--color-brand-hover);
   --el-color-primary-dark-2: var(--color-brand-active);
