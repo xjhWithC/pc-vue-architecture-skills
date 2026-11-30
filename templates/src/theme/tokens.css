@@ -1,0 +1,230 @@
+/* ==========================================================================
+   设计 token · 三层模型（主题：藏蓝主 · 中国红强调 · 青绿正向）
+   L1 基础量值（只允许出现在本文件）→ L2 语义槽位（页面只用这层）→ L3 组件级
+   规则：任何"裸值"（#fff / 12px / z-index: 1000）出现在本文件之外，都会被
+   scripts/gates/check_tokens.mjs 判红。缺档就补 slot，不许在页面写近似值。
+
+   配色口径（为什么不是红金）：
+     主色 = 藏蓝（brand）：教育/政务系统的主调，稳重、可信、久看不刺眼；
+     强调 = 中国红（accent）：只用在"当前所在/关键数字/趋势"，把政策感留在点缀上；
+     正向 = 青绿（success）：达标率、通过、增长，避免"红=好"的歧义（红在国内语境是喜庆不是通过）；
+     荣誉 = 金（gold）：双高/获奖/徽标专用，少量使用才显分量；
+     底 = 冷中性灰（ink 系）：政务与数据密集页面用冷灰更"干净"，暖白留给喜庆场景。
+     状态色与主色拉开色相：danger 用深绛红（red-700），不会与藏蓝 brand 混淆。
+   ========================================================================== */
+:root {
+  /* ── L1 中性色（冷灰，从白到墨） ── */
+  --ink-0: #ffffff;
+  --ink-25: #fafbfc;
+  --ink-50: #f4f6f9;
+  --ink-100: #edf1f5;
+  --ink-200: #dce3eb;
+  --ink-300: #c3cdd9;
+  --ink-400: #94a3b3;
+  --ink-500: #64748b;
+  --ink-600: #4a5568;
+  --ink-700: #334155;
+  --ink-800: #1e293b;
+  --ink-900: #0f172a;
+
+  /* ── L1 藏蓝（主色） ── */
+  --navy-100: #e8eef7;
+  --navy-400: #2f5c8f;
+  --navy-500: #163a5f;
+  --navy-600: #102c49;
+  --navy-700: #0b2036;
+
+  /* ── L1 中国红（强调 / 危险） ── */
+  --red-100: #fbe9ec;
+  --red-400: #e04b62;
+  --red-500: #c8102e;
+  --red-600: #a50d25;
+  --red-700: #7d0a1c;
+
+  /* ── L1 金（荣誉 / 徽标，少量使用） ── */
+  --gold-100: #fbf3dc;
+  --gold-400: #d9b44a;
+  --gold-500: #c9a227;
+  --gold-600: #a9861b;
+
+  /* ── L1 状态色 ── */
+  --teal-100: #e3f3ee;
+  --teal-500: #0e7c66;
+  --teal-600: #0b6553;
+  --amber-500: #b26a00;
+  --slate-500: #64748b;
+
+  /* ── L2 语义：背景 ── */
+  --color-bg-page: var(--ink-50);
+  --color-bg-container: var(--ink-0);
+  --color-bg-elevated: var(--ink-0);
+  --color-bg-muted: var(--ink-100);
+  --color-bg-hover: var(--ink-25);
+  --color-bg-active: var(--ink-200);
+  --color-bg-accent-soft: var(--navy-100);
+  --color-bg-mask: rgba(15, 23, 42, 0.5);
+
+  /* ── L2 语义：文字 ── */
+  --color-text-primary: var(--ink-900);
+  --color-text-regular: var(--ink-700);
+  --color-text-secondary: var(--ink-500);
+  --color-text-disabled: var(--ink-300);
+  --color-text-inverse: var(--ink-0);
+
+  /* ── L2 语义：描边与分隔 ── */
+  --color-border: var(--ink-200);
+  --color-border-strong: var(--ink-300);
+  --color-divider: var(--ink-100);
+
+  /* ── L2 语义：品牌 / 强调 / 状态 ── */
+  --color-brand: var(--navy-500);
+  --color-brand-hover: var(--navy-400);
+  --color-brand-active: var(--navy-600);
+  --color-brand-soft: var(--navy-100);
+  /* 中国红只做"强调"：当前标签、关键数字、趋势柱、徽标 */
+  --color-accent: var(--red-500);
+  --color-accent-hover: var(--red-400);
+  --color-success: var(--teal-500);
+  --color-warning: var(--amber-500);
+  /* 危险用深绛红：与强调同色系但明度更低，避免"删除按钮"被当成强调 */
+  --color-danger: var(--red-700);
+  --color-info: var(--slate-500);
+  --color-focus-ring: var(--navy-500);
+  /* 荣誉 / 政策 / 达标底色：页面只用 L2（不要直接引用 --gold-、--red-、--teal- 等 L1） */
+  --color-honor: var(--gold-500);
+  --color-honor-soft: var(--gold-100);
+  --color-accent-soft: var(--red-100);
+  --color-success-soft: var(--teal-100);
+
+  /* ── 间距：8pt 栅格上的 4 起步（PC 不需要 750 稿那套 rpx 换算） ── */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── 字号与行高（PC 基准 14，行高用**倍数**） ── */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC",
+    "Hiragino Sans GB", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+
+  /* ── 圆角 / 描边 / 阴影 ── */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  /* 描边宽度也进 token：PC 上 1px 与 2px 差别肉眼可见，散落在页面里必然不一致 */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.1);
+  --shadow-3: 0 8px 24px rgba(15, 23, 42, 0.16);
+
+  /* ── 控件与行高（三档密度的默认档） ── */
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+  --control-height-lg: 40px;
+  --row-height-sm: 32px;
+  --row-height-md: 40px;
+  --row-height-lg: 48px;
+  --cell-padding-x: var(--space-3);
+  --cell-padding-y: var(--space-2);
+
+  /* ── 层级：只允许这几个档，禁止页面随手写 9999 ── */
+  --z-sticky: 100;
+  --z-dropdown: 1000;
+  --z-fixed: 1010;
+  --z-modal: 1050;
+  --z-message: 1060;
+  --z-tooltip: 1070;
+
+  /* ── 布局尺寸（PC 的核心 token：宽度与高度都是"布局契约"） ── */
+  --layout-sider-width: 208px;
+  --layout-sider-collapsed-width: 64px;
+  --layout-header-height: 48px;
+  --layout-tabs-height: 36px;
+  --layout-content-padding: var(--space-4);
+  --layout-min-width: 1024px;
+  --layout-content-max-width: 1600px;
+  --control-width-select: 96px;
+  --form-max-width: 640px;
+  --login-card-width: 360px;
+  /* 图表与列表骨架的尺寸契约（页面不许写裸 px） */
+  --dialog-width-lg: 640px;
+  --dialog-width-md: 520px;
+  --form-label-width: 90px;
+  --layout-chart-height: 180px;
+  --layout-table-min-height: 200px;
+  --layout-bars-label-width: 96px;
+  --layout-bars-value-width: 56px;
+  --layout-timeline-time-width: 110px;
+  --layout-timeline-result-width: 96px;
+
+  /* ── 动效 ── */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── 暗色：只覆盖 L2 语义槽位，L1 不动（L1 是"值"，不是"角色"） ── */
+[data-theme="dark"] {
+  --color-bg-page: #0b1220;
+  --color-bg-container: #131c2b;
+  --color-bg-elevated: #1a2436;
+  --color-bg-muted: #1f2a3d;
+  --color-bg-hover: #243044;
+  --color-bg-active: #2b3950;
+  --color-bg-accent-soft: #1c2f4a;
+  --color-bg-mask: rgba(0, 0, 0, 0.6);
+  --color-text-primary: #eef2f7;
+  --color-text-regular: #cdd6e1;
+  --color-text-secondary: #93a1b3;
+  --color-text-disabled: #5c6b80;
+  --color-border: #2b3950;
+  --color-border-strong: #3b4c66;
+  --color-divider: #1f2a3d;
+  --color-brand-soft: #16283f;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* ── 密度：财务/审计类要"看得清"，运营类要"一屏多行"，同一套 token 切三档 ── */
+[data-density="compact"] {
+  --control-height-sm: 24px;
+  --control-height-md: 28px;
+  --control-height-lg: 32px;
+  --row-height-sm: 28px;
+  --row-height-md: 32px;
+  --row-height-lg: 40px;
+  --cell-padding-y: var(--space-1);
+  --layout-content-padding: var(--space-3);
+}
+
+[data-density="comfortable"] {
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+  --row-height-sm: 40px;
+  --row-height-md: 48px;
+  --row-height-lg: 56px;
+  --cell-padding-y: var(--space-3);
+  --layout-content-padding: var(--space-6);
+}

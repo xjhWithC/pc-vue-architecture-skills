@@ -1,0 +1,66 @@
+/* ==========================================================================
+   组件库适配层：把 Element Plus 的 CSS 变量映射到**本项目 token**。
+   目的不是换皮，而是让"组件库内建值"也走同一套语义槽位 ——
+   否则页面 token 与组件库默认值会各写一套，暗色/密度切换必有一半不生效。
+   ========================================================================== */
+:root {
+  --el-color-primary: var(--color-brand);
+  --el-color-primary-light-3: var(--color-brand-hover);
+  --el-color-primary-dark-2: var(--color-brand-active);
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-error: var(--color-danger);
+  --el-color-info: var(--color-info);
+
+  --el-bg-color: var(--color-bg-container);
+  --el-bg-color-page: var(--color-bg-page);
+  --el-bg-color-overlay: var(--color-bg-elevated);
+  --el-fill-color-blank: var(--color-bg-container);
+  --el-fill-color-light: var(--color-bg-muted);
+
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-regular);
+  --el-text-color-secondary: var(--color-text-secondary);
+  --el-text-color-placeholder: var(--color-text-disabled);
+
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: var(--color-divider);
+  --el-border-color-dark: var(--color-border-strong);
+  --el-border-radius-base: var(--radius-md);
+  --el-border-radius-small: var(--radius-sm);
+
+  --el-font-family: var(--font-family-base);
+  --el-font-size-base: var(--font-size-base);
+  --el-font-size-small: var(--font-size-sm);
+  --el-font-size-large: var(--font-size-lg);
+
+  --el-component-size: var(--control-height-md);
+  --el-component-size-small: var(--control-height-sm);
+  --el-component-size-large: var(--control-height-lg);
+  --el-box-shadow-light: var(--shadow-1);
+  --el-box-shadow: var(--shadow-2);
+  --el-box-shadow-dark: var(--shadow-3);
+}
+
+/* 表格密度：行高与内距都由 token 决定，切密度时整表跟着变 */
+.el-table {
+  --el-table-border-color: var(--color-border);
+  --el-table-header-bg-color: var(--color-bg-muted);
+  --el-table-row-hover-bg-color: var(--color-bg-hover);
+  --el-table-text-color: var(--color-text-regular);
+  --el-table-header-text-color: var(--color-text-primary);
+}
+
+.el-table .el-table__cell {
+  padding: var(--cell-padding-y) 0;
+}
+
+/* 焦点环统一：组件库自带的浅色阴影在暗色下几乎看不见 */
+.el-button:focus-visible,
+.el-input__wrapper:focus-visible,
+.el-select__wrapper:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-focus-ring);
+  outline-offset: var(--space-1);
+}

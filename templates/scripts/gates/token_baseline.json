@@ -1,0 +1,4 @@
+{
+  "_note": "基线为空 = 当前没有任何裸值。新增裸值会被 check_tokens.mjs 判红；不要用 --update-baseline 洗白违规。",
+  "_updated": "2026-10-31"
+}

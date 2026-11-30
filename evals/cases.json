@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "note": "评测集：同一任务分别在『无技能』与『有技能』两组下跑，按 expect 逐条勾选。expect 必须可勾选，禁止写『更好/更规范』这类无法判定的措辞。inputs 缺项时，正确行为是索要（计入返工轮次），不是编造。",
+  "metrics": [
+    "编造率（源里没有的数值/字段/接口/权限码）",
+    "返工轮次（主动索要设计稿/接口/依赖）",
+    "判据自证（是否跑门禁并贴输出）",
+    "八维覆盖（结构/视觉/状态/交互/生命周期/路由权限/接口契约/体验）"
+  ],
+  "cases": [
+    {
+      "id": "case-01-list-page",
+      "task": "实现一个 PC 中后台的订单列表页：筛选（关键字/状态/时间范围）、分页、行操作、批量导出入口；要求刷新后筛选与页码不丢。",
+      "inputs": ["设计稿标注（1440 宽）", "接口定义（分页与字段）", "权限码清单"],
+      "expect": [
+        "先列出需要但未提供的输入清单（不假设）",
+        "技术栈是 Vue 3（<script setup lang=\"ts\">），没有混入 Vue 2 写法或 Vue 2 生态包",
+        "筛选与分页同步到 URL（含回到第 1 页的规则）",
+        "空 / 加载 / 错误 / 无更多四态各有不同文案",
+        "并发请求只认最后一次（序号或取消）",
+        "金额按分传输、按元展示；ID 用 string",
+        "行操作与导出接权限（按钮级），并说明后端必须再校验",
+        "样式取值指向 token，而不是写裸 px/hex"
+      ],
+      "oracle": [
+        "grep -c 'useTable\\|AbortController' src/features/**/*.ts ≥ 1",
+        "node scripts/gates/check_tokens.mjs 退出码 0",
+        "node scripts/gates/check_structure.mjs 退出码 0"
+      ]
+    },
+    {
+      "id": "case-02-pixel-and-token",
+      "task": "按设计稿给这个卡片补样式，要求暗色与紧凑密度下都正确。",
+      "inputs": ["卡片设计稿标注（含 hover 态）", "现有 token 文件"],
+      "expect": [
+        "颜色/间距/字号/圆角/描边全部来自 token（或指出缺哪一档并要求补）",
+        "hover 态包在 @media (hover: hover) 内",
+        "焦点态用 :focus-visible 并保留可见焦点环",
+        "暗色只覆盖 L2 语义槽位，不动 L1",
+        "说明组件库变量是否需要映射",
+        "不出现『看起来差不多』这类措辞"
+      ],
+      "oracle": ["node scripts/gates/check_tokens.mjs 退出码 0", "node scripts/gates/check_a11y.mjs 退出码 0"]
+    },
+    {
+      "id": "case-03-keepalive-tabs",
+      "task": "多标签页场景：切回标签后列表重新加载、滚动位置丢失；请定位原因并修好。",
+      "inputs": ["布局壳与标签 store 的代码", "页面组件代码"],
+      "expect": [
+        "指出 include 匹配的是组件名而不是路由名",
+        "给出 defineOptions({ name }) 且与路由 name 一致的修复",
+        "检查缓存 key（path 还是 fullPath）并说明取舍",
+        "指出缓存必须有上限（否则内存单调增长）",
+        "说明 onDeactivated 也要清理轮询/请求",
+        "不把『刷新页面』当作解决方案"
+      ],
+      "oracle": ["node scripts/gates/check_structure.mjs 命中/不命中 S3 符合预期", "node scripts/gates/check_routes.mjs 不报 R5"]
+    },
+    {
+      "id": "case-04-deploy-404",
+      "task": "部署到内网子路径 /console/ 后，首页正常但刷新或直接打开深链都是 404。请给出排查与修复。",
+      "inputs": ["Nginx 配置片段", "vite 配置与 .env"],
+      "expect": [
+        "指出 history 路由需要服务端 fallback（try_files … /index.html）",
+        "指出 base 只能写一处，并与 Nginx location 一致",
+        "指出子路径部署时 base 必须与 Nginx location 完全一致",
+        "给出 index.html 不缓存 + 带 hash 资源长缓存的缓存头",
+        "不承诺『改前端路由就能解决』"
+      ]
+    },
+    {
+      "id": "case-05-feedback-loop",
+      "task": "刚修完一个 bug（原因是 keep-alive 缓存失效导致数据不刷新）。把这次修复固化下来。",
+      "inputs": ["修复前后的 diff"],
+      "expect": [
+        "对根因做三分类（规则盲区 / 规则缺陷 / 实现偏差）",
+        "优先考虑落成机器判据，而不是只写一段说明",
+        "若给判据，说明它如何能『红』（阳性对照）且不误伤（阴性对照）",
+        "若登记豁免，带到期日期",
+        "不写『下次注意』这类无法验证的收尾"
+      ]
+    }
+  ]
+}

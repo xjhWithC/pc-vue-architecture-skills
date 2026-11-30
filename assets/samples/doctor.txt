@@ -1,0 +1,41 @@
+
+环境体检 · win/x64 · 10.0.26200
+范围：PC 后台（浏览器端）—— 无多端 / 无桌面壳
+
+── 必需 ──
+✅ node                 Node.js（≥ 20.19，Vite 6 要求）
+                          版本 22.22.2 ｜ v22.22.2
+✅ pnpm                 pnpm（≥ 9，锁文件与依赖一致性）
+                          版本 11.7.0 ｜ 11.7.0
+✅ git                  Git（分支锚 / 门禁基线 / 产物与源码同源核对）
+                          版本 2.55.0 ｜ git version 2.55.0.windows.2
+
+── 建议 ──
+✅ chromium             桌面浏览器（Chrome / Edge / Chromium 任一：手测与 E2E 都靠它）
+                          C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+
+── 可选 ──
+✅ playwright-browsers  Playwright 浏览器内核（E2E / 视觉回归的确定性来源）
+                          <用户目录>\ms-playwright
+⚠️  nginx                Nginx（本地验证生产配置：history fallback / 缓存头 / 反向代理）
+                          'nginx' is not recognized as an internal or external command,
+                          → 可自动安装：node <技能目录>/scripts/env/install.mjs --component nginx --apply
+⚠️  docker               Docker（本地按生产镜像验一次产物）
+                          'docker' is not recognized as an internal or external command,
+                          → 需人工：装 Docker Desktop（GUI，需 WSL2 与虚拟化）；装完 docker --version 自证
+
+── 结论 ──
+✅ 必需  ok=3 warn=0 fail=0（共 3）
+✅ 建议  ok=1 warn=0 fail=0（共 1）
+✅ 可选  ok=1 warn=2 fail=0（共 3）
+
+✅ 必需组件齐全。建议/可选缺失的不阻塞开工，按提示按需处理。
+
+── 静态边界（脚本不负责，别承诺做不到的事）──
+· 浏览器支持矩阵由团队定（Vue 3 不支持 IE11）；脚本只能发现本机已有的浏览器，不能替你决定内核底线
+· Nginx / Docker 只在"本地验证生产配置"时需要；真正上线由运维或发布流水线执行
+· 内网证书、域名、单点登录、发布权限属于组织流程，脚本不碰
+· 本技能只覆盖 PC 后台（浏览器端）；桌面客户端与移动端不在范围内
+
+提示：装完任何一项都**重跑** `node <技能目录>/scripts/doctor.mjs`，以脚本输出为准。
+

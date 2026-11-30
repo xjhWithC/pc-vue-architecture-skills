@@ -1,0 +1,33 @@
+采集命令（在技能目录执行，先有工程骨架）：
+  node scripts/scaffold.mjs --dir <工程> --name demo --title 运营控制台
+  node scripts/new-feature.mjs --dir <工程> --name billing --title 账单
+
+
+[feature] ✅ billing（账单）写入 6 个文件 → <工程>\src\features\billing
+
+[feature] 下一步（三步，缺一步都会让门禁红）：
+
+1) 加权限码 → src/api/permissions.ts
+   billingRead: 'billing:read',
+   billingWrite: 'billing:write',
+
+2) 加路由 → src/router/routes.ts 的 dynamicRoutes（放在 fallbackRoute 之前）
+   {
+     path: 'billing',
+     name: 'BillingList',
+     component: () => import('@/features/billing/pages/ListPage.vue'),
+     meta: { title: '账单', perm: PERMS.billingRead, keepAlive: true, menu: true },
+   },
+   {
+     path: 'billing/:id',
+     name: 'BillingForm',
+     component: () => import('@/features/billing/pages/FormPage.vue'),
+     meta: { title: '账单详情', perm: PERMS.billingWrite },
+   },
+
+3) 验收
+   node scripts/gates/check_all.mjs --structure-only
+
+[feature] 注意：route 的 name 必须与页面里的 defineOptions({ name }) 完全一致（否则 keep-alive 静默失效）。
+           两份端点字符串只是占位，接真实接口时收进 src/api/endpoints.ts。
+

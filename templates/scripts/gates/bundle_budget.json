@@ -1,0 +1,5 @@
+{
+  "_note": "预算口径：dist/assets 下所有 .js 的 gzip 合计，以及单块上限。改动必须写原因（谁批的、为什么）。",
+  "totalGzipKB": 1600,
+  "chunkGzipKB": 700
+}

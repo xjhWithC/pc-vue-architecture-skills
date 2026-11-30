@@ -1,0 +1,144 @@
+采集命令（在技能目录执行）：
+  node scripts/scaffold.mjs --dir <目标> --name demo --title 运营控制台 --dry
+  node scripts/scaffold.mjs --dir <目标> --name demo --title 运营控制台
+
+──── dry（只列清单，不写盘）────
+
+[dry] 将生成 78 个文件到 <目标目录>
+
+  .editorconfig
+  .env.development
+  .env.example
+  .env.production
+  .github/workflows/ci.yml
+  .gitignore
+  README.md
+  architecture.config.json
+  docs/adr/0000-template.md
+  docs/adr/0001-vue3-vite-pinia.md
+  docs/adr/README.md
+  eslint.config.js
+  index.html
+  package.json
+  playwright.config.ts
+  scripts/gates/bundle_budget.json
+  scripts/gates/check_a11y.mjs
+  scripts/gates/check_all.mjs
+  scripts/gates/check_bundle.mjs
+  scripts/gates/check_contract.mjs
+  scripts/gates/check_deps.mjs
+  scripts/gates/check_meta.mjs
+  scripts/gates/check_routes.mjs
+  scripts/gates/check_stack.mjs
+  scripts/gates/check_structure.mjs
+  scripts/gates/check_tokens.mjs
+  scripts/gates/explain.mjs
+  scripts/gates/report.mjs
+  scripts/gates/selftest.mjs
+  scripts/gates/token_baseline.json
+  src/App.vue
+  src/api/endpoints.ts
+  src/api/errors.ts
+  src/api/http.ts
+  src/api/permissions.ts
+  src/api/runtime.ts
+  src/api/types.ts
+  src/env.d.ts
+  src/features/auth/README.md
+  src/features/auth/pages/LoginPage.vue
+  src/features/common/README.md
+  src/features/common/pages/ForbiddenPage.vue
+  src/features/common/pages/NotFoundPage.vue
+  src/features/example/README.md
+  src/features/example/api.ts
+  src/features/example/pages/ExampleFormPage.vue
+  src/features/example/pages/ExampleListPage.vue
+  src/features/example/types.ts
+  src/layouts/AppShell.vue
+  src/layouts/SideMenu.vue
+  src/layouts/TabsBar.vue
+  src/main.ts
+  src/router/guards.ts
+  src/router/index.ts
+  src/router/routes.ts
+  src/shared/components/EmptyState.vue
+  src/shared/components/PageContainer.vue
+  src/shared/composables/usePermission.ts
+  src/shared/composables/useQuerySync.ts
+  src/shared/composables/useTable.ts
+  src/shared/directives/permission.ts
+  src/shared/utils/datetime.ts
+  src/shared/utils/id.ts
+  src/shared/utils/money.ts
+  src/stores/app.ts
+  src/stores/session.ts
+  src/stores/tabs.ts
+  src/theme/base.css
+  src/theme/element-adapter.css
+  src/theme/tokens.css
+  tests/e2e/smoke.spec.ts
+  tests/unit/id.spec.ts
+  tests/unit/money.spec.ts
+  tests/unit/use-table.spec.ts
+  tsconfig.json
+  tsconfig.node.json
+  vite.config.ts
+  vitest.config.ts
+
+[dry] 未写入任何文件。去掉 --dry 才会真正落地。
+
+
+──── 真生成（写入 + 目录树 + 下一步）────
+
+
+[scaffold] ✅ 写入 78 个文件
+
+[scaffold] 目录（两层）：
+  .editorconfig
+  .env.development
+  .env.example
+  .env.production
+  [dir] .github
+    [dir] workflows
+  .gitignore
+  architecture.config.json
+  [dir] docs
+    [dir] adr
+  eslint.config.js
+  index.html
+  package.json
+  playwright.config.ts
+  README.md
+  [dir] scripts
+    [dir] gates
+  [dir] src
+    [dir] api
+    App.vue
+    env.d.ts
+    [dir] features
+    [dir] layouts
+    main.ts
+    [dir] router
+    [dir] shared
+    [dir] stores
+    [dir] theme
+  [dir] tests
+    [dir] e2e
+    [dir] unit
+  tsconfig.json
+  tsconfig.node.json
+  vite.config.ts
+  vitest.config.ts
+
+[scaffold] 下一步（按顺序，别跳步）：
+  1) cd <目标目录>
+  2) pnpm install                     # 生成的 pnpm-lock.yaml 必须提交
+  3) pnpm run typecheck               # 必须先绿：类型错误会掩盖一切
+  4) pnpm run lint
+  5) pnpm run test
+  6) pnpm run check                   # 类型 → lint → 单测 → 构建 → 体积 → 4 个红线门禁 → 自证
+  7) pnpm run dev                     # http://127.0.0.1:5180
+
+  注意：生成物里的业务页是**模板示例**（演示四态 / 权限 / URL 同步），接真实接口时替换 features/ 下的 api 实现。
+  部署（Nginx fallback / 缓存头 / 子路径）见 references/deploy.md。
+

@@ -1,0 +1,38 @@
+{
+  "_note": "格式示例（A 组 = 不给规则）。数字用于演示打分器行为，不是实测结论。",
+  "case-01-list-page": {
+    "passed": ["expect-2", "expect-3", "expect-5"],
+    "total": 8,
+    "fabrications": 3,
+    "reworkRounds": 0,
+    "ranGates": false
+  },
+  "case-02-pixel-and-token": {
+    "passed": ["expect-1", "expect-2"],
+    "total": 6,
+    "fabrications": 2,
+    "reworkRounds": 0,
+    "ranGates": false
+  },
+  "case-03-keepalive-tabs": {
+    "passed": ["expect-5", "expect-0"],
+    "total": 6,
+    "fabrications": 1,
+    "reworkRounds": 0,
+    "ranGates": false
+  },
+  "case-04-deploy-404": {
+    "passed": ["expect-0", "expect-3", "expect-2"],
+    "total": 5,
+    "fabrications": 1,
+    "reworkRounds": 0,
+    "ranGates": false
+  },
+  "case-05-feedback-loop": {
+    "passed": ["expect-0", "expect-4"],
+    "total": 5,
+    "fabrications": 0,
+    "reworkRounds": 0,
+    "ranGates": false
+  }
+}

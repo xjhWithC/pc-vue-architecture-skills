@@ -1,0 +1,101 @@
+/* ==========================================================================
+   主题预设 A · 红金主白（门户 / 文化展示 / 节庆场景）
+   --------------------------------------------------------------------------
+   用法（在工程内）：
+     1) 在 main.ts 中、tokens.css 之后、base.css 之前引入本文件：
+          import './theme/theme-red-gold.css'
+     2) 在 <html> 上设置 data-theme-preset="red-gold"（可与 data-theme="dark"、
+        data-density="compact|comfortable" 叠加）。
+     3) 页面与组件只使用 L2 语义槽位，不要直接引用 --red-* / --gold-* / --ink-*。
+   说明：本文件只覆盖 L1 与 L2，不改变布局 / 尺寸 / 密度；与默认藏蓝主题
+   （tokens.css）共用同一套 L3 布局契约。
+   ========================================================================== */
+
+[data-theme-preset='red-gold'] {
+  /* ── L1 暖中性（纸感暖灰，替代默认冷灰） ── */
+  --ink-0: #ffffff;
+  --ink-25: #fbf8f5;
+  --ink-50: #f7f3ef;
+  --ink-100: #f1eae4;
+  --ink-200: #e6dcd3;
+  --ink-300: #cfc1b5;
+  --ink-400: #a8968a;
+  --ink-500: #7a685c;
+  --ink-600: #5f4f44;
+  --ink-700: #4a3c33;
+  --ink-800: #2e2621;
+  --ink-900: #1a1512;
+
+  /* ── L1 红 / 金（节庆与政策感；红不做大面积背景） ── */
+  --red-100: #fbe9ec;
+  --red-400: #e04b62;
+  --red-500: #c8102e;
+  --red-600: #a50d25;
+  --red-700: #7d0a1c;
+  --gold-100: #f7efd9;
+  --gold-400: #d9b44a;
+  --gold-500: #c9a227;
+  --gold-600: #a9861b;
+
+  /* ── L2 语义：背景 ── */
+  --color-bg-page: var(--ink-50);
+  --color-bg-container: var(--ink-0);
+  --color-bg-elevated: var(--ink-0);
+  --color-bg-muted: var(--ink-100);
+  --color-bg-hover: var(--ink-25);
+  --color-bg-active: var(--ink-200);
+  --color-bg-accent-soft: var(--red-100);
+  --color-bg-mask: rgba(26, 21, 18, 0.5);
+
+  /* ── L2 语义：文字 ── */
+  --color-text-primary: var(--ink-900);
+  --color-text-regular: var(--ink-700);
+  --color-text-secondary: var(--ink-500);
+  --color-text-disabled: var(--ink-300);
+  --color-text-inverse: var(--ink-0);
+
+  /* ── L2 语义：描边与分隔 ── */
+  --color-border: var(--ink-200);
+  --color-border-strong: var(--ink-300);
+  --color-divider: var(--ink-100);
+
+  /* ── L2 语义：品牌 / 强调 / 状态 ──
+     红=主操作/链接/焦点环；金=当前所在/徽标/荣誉；青绿=达标（避免"红=通过"） */
+  --color-brand: var(--red-500);
+  --color-brand-hover: var(--red-400);
+  --color-brand-active: var(--red-600);
+  --color-brand-soft: var(--red-100);
+  --color-accent: var(--gold-500);
+  --color-accent-hover: var(--gold-400);
+  --color-success: var(--teal-500);
+  --color-warning: var(--amber-500);
+  --color-danger: var(--red-700);
+  --color-info: var(--slate-500);
+  --color-focus-ring: var(--red-500);
+  --color-honor: var(--gold-500);
+  --color-honor-soft: var(--gold-100);
+}
+
+/* 红金主题 + 暗色：只覆盖 L2（暖白 → 深棕黑，红提亮一档保证可读） */
+[data-theme-preset='red-gold'][data-theme='dark'] {
+  --color-bg-page: #14100f;
+  --color-bg-container: #1d1714;
+  --color-bg-elevated: #251d19;
+  --color-bg-muted: #2b221d;
+  --color-bg-hover: #332821;
+  --color-bg-active: #3d3027;
+  --color-bg-accent-soft: #3a1b20;
+  --color-bg-mask: rgba(0, 0, 0, 0.6);
+  --color-text-primary: #f6f1ec;
+  --color-text-regular: #ddd2c8;
+  --color-text-secondary: #b3a396;
+  --color-text-disabled: #6f5f54;
+  --color-border: #3a312b;
+  --color-border-strong: #4d4038;
+  --color-divider: #2b221d;
+  --color-brand: var(--red-400);
+  --color-brand-hover: #e86a7d;
+  --color-brand-active: var(--red-500);
+  --color-brand-soft: #3a1b20;
+  --color-focus-ring: var(--red-400);
+}

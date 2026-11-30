@@ -1,0 +1,78 @@
+/* 全局底座：重置 + PC 的三条硬约束（最小宽度 / 滚动条占位 / 焦点可见） */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  /* ① PC 下限：窗口比它还窄就出现横向滚动，而不是把三栏压塌 */
+  min-width: var(--layout-min-width);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  /* ② 滚动条占位：内容变长时页面不左右抖（Windows 非 overlay 滚动条约 17px） */
+  scrollbar-gutter: stable;
+}
+
+/* ③ 焦点可见：只删 outline 不补替代是 a11y 红线，check_a11y 会判红 */
+:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-focus-ring);
+  outline-offset: var(--space-1);
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* 滚动条统一（Chromium 系）：细一点、悬停才明显，避免抢视线 */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-strong) solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+  background-clip: content-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
