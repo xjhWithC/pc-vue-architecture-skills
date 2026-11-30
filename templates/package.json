@@ -21,7 +21,7 @@
     "report": "node scripts/gates/report.mjs",
     "explain": "node scripts/gates/explain.mjs",
     "contract:check": "node scripts/gates/check_contract.mjs",
-    "contract:update": "node scripts/gates/check_contract.mjs --update"
+    "contract:update": "node scripts/gates/check_contract.mjs --update --from src/api/schema.d.ts.new"
   },
   "dependencies": {
     "axios": "^1.7.9",
